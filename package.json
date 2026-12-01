@@ -1,0 +1,23 @@
+{
+  "name": "cordova-plugin-anura",
+  "version": "1.0.0",
+  "description": "Cordova Plugin for NuraLogix Anura Core Measurement SDK",
+  "cordova": {
+    "id": "cordova-plugin-anura",
+    "platforms": [
+      "android",
+      "ios"
+    ]
+  },
+  "keywords": [
+    "ecosystem:cordova",
+    "cordova-android",
+    "cordova-ios",
+    "anura",
+    "nuralogix",
+    "health",
+    "vital-signs"
+  ],
+  "author": "NuraLogix / Custom Plugin",
+  "license": "UNLICENSED"
+}

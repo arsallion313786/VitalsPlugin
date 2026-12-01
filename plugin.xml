@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        id="cordova-plugin-anura"
+        version="1.0.0">
+    <name>AnuraPlugin</name>
+    <description>Cordova Plugin for NuraLogix Anura Core Measurement SDK</description>
+    <license>UNLICENSED</license>
+    <keywords>cordova,anura,nuralogix,vital-signs,health</keywords>
+
+    <js-module src="www/AnuraPlugin.js" name="AnuraPlugin">
+        <clobbers target="AnuraPlugin" />
+    </js-module>
+
+    <!-- android -->
+    <platform name="android">
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="AnuraPlugin">
+                <param name="android-package" value="ai.nuralogix.anura.cordova.AnuraPlugin"/>
+            </feature>
+            <preference name="GradlePluginKotlinEnabled" value="true" />
+            <preference name="GradlePluginKotlinVersion" value="1.9.23" />
+        </config-file>
+
+        <config-file target="AndroidManifest.xml" parent="/*">
+            <uses-permission android:name="android.permission.CAMERA" />
+            <uses-feature android:name="android.hardware.camera" />
+            <uses-feature android:name="android.hardware.camera.autofocus" />
+            <uses-permission android:name="android.permission.INTERNET" />
+            <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+            <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+            <uses-permission android:name="android.permission.RECORD_AUDIO" />
+            <uses-sdk android:minSdkVersion="25" tools:overrideLibrary="ai.nuralogix.anurasdk" xmlns:tools="http://schemas.android.com/tools" />
+        </config-file>
+
+        <config-file target="AndroidManifest.xml" parent="/manifest/application">
+            <activity
+                android:name="ai.nuralogix.anura.cordova.AnuraCordovaMeasurementActivity"
+                android:screenOrientation="portrait"
+                android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar"
+                android:exported="false" />
+        </config-file>
+
+        <framework src="src/android/anura-build.gradle" custom="true" type="gradleReference" />
+
+        <source-file src="src/android/ai/nuralogix/anura/cordova/AnuraPlugin.java" target-dir="app/src/main/java/ai/nuralogix/anura/cordova" />
+        <source-file src="src/android/ai/nuralogix/anura/cordova/AnuraCordovaMeasurementActivity.kt" target-dir="app/src/main/java/ai/nuralogix/anura/cordova" />
+
+        <resource-file src="src/android/res/layout/activity_anura_measurement.xml" target="res/layout/activity_anura_measurement.xml" />
+        <resource-file src="src/android/res/values/anura_strings.xml" target="res/values/anura_strings.xml" />
+    </platform>
+
+    <!-- ios -->
+    <platform name="ios">
+        <config-file target="config.xml" parent="/*">
+            <feature name="AnuraPlugin">
+                <param name="ios-package" value="AnuraPlugin" />
+            </feature>
+        </config-file>
+
+        <config-file target="*-Info.plist" parent="NSCameraUsageDescription">
+            <string>Camera access is required to take facial vital signs measurements.</string>
+        </config-file>
+
+        <!-- Native Plugin Files -->
+        <source-file src="src/ios/AnuraPlugin.swift" />
+        <source-file src="src/ios/AnuraCordovaMeasurementDelegate.swift" />
+        <source-file src="src/ios/Config.swift" />
+        <source-file src="src/ios/UserDemographics.swift" />
+
+        <!-- Localization Resources -->
+        <resource-file src="src/ios/Resources/en.lproj" />
+        <resource-file src="src/ios/Resources/zh-Hans.lproj" />
+
+        <!-- Networking & Helpers -->
+        <source-file src="src/ios/Networking/API/DeepAffexEndpoints.swift" />
+        <source-file src="src/ios/Networking/API/DeepAffexMiniAPIClient.swift" />
+        <source-file src="src/ios/Networking/API/DeepAffexMiniAPIProtocol.swift" />
+        <source-file src="src/ios/Networking/API/DeepAffexObjects.swift" />
+        <source-file src="src/ios/Networking/API/MeasurementResultsSubscriber.swift" />
+        <source-file src="src/ios/Networking/Networking/HTTPStatusCodes.swift" />
+        <source-file src="src/ios/Networking/Networking/NetworkStack.swift" />
+        <source-file src="src/ios/Networking/Networking/URITemplate.swift" />
+        <source-file src="src/ios/Networking/Networking/Utilities.swift" />
+
+        <!-- XCFrameworks -->
+        <framework src="src/ios/Frameworks/AnuraCore.xcframework" custom="true" embed="true" />
+        <framework src="src/ios/Frameworks/libdfx.xcframework" custom="true" embed="true" />
+        <framework src="src/ios/Frameworks/FaceMesh.xcframework" custom="true" embed="true" />
+
+        <!-- Pod dependencies -->
+        <podspec>
+            <config>
+                <source url="https://cdn.cocoapods.org/"/>
+            </config>
+            <pods use-frameworks="true">
+                <pod name="Starscream" spec="~> 4.0.8" />
+            </pods>
+        </podspec>
+    </platform>
+</plugin>
