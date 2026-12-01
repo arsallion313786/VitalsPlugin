@@ -12,6 +12,11 @@
         <clobbers target="AnuraPlugin" />
     </js-module>
 
+    <preference name="UseSwiftLanguageVersion" default="5.0" />
+    <preference name="SwiftVersion" default="5.0" />
+    <preference name="USESWIFTLANGUAGEVERSION" default="5.0" />
+    <preference name="SWIFTVERSION" default="5.0" />
+
     <!-- android -->
     <platform name="android">
         <config-file target="res/xml/config.xml" parent="/*">
@@ -52,16 +57,23 @@
 
     <!-- ios -->
     <platform name="ios">
-        <preference name="UseSwiftLanguageVersion" value="5" />
-        <preference name="SwiftVersion" value="5.0" />
+        <preference name="UseSwiftLanguageVersion" default="5.0" />
+        <preference name="SwiftVersion" default="5.0" />
+        <preference name="USESWIFTLANGUAGEVERSION" default="5.0" />
+        <preference name="SWIFTVERSION" default="5.0" />
 
-        <dependency id="cordova-plugin-addswiftversion" version="^2.3.0" />
+        <dependency id="cordova-plugin-add-swift-version" version="^2.3.0">
+            <variable name="UseSwiftLanguageVersion" value="5.0" />
+            <variable name="SwiftVersion" value="5.0" />
+            <variable name="USESWIFTLANGUAGEVERSION" value="5.0" />
+            <variable name="SWIFTVERSION" value="5.0" />
+        </dependency>
 
         <config-file target="config.xml" parent="/*">
             <feature name="AnuraPlugin">
                 <param name="ios-package" value="AnuraPlugin" />
             </feature>
-            <preference name="UseSwiftLanguageVersion" value="5" />
+            <preference name="UseSwiftLanguageVersion" value="5.0" />
             <preference name="SwiftVersion" value="5.0" />
         </config-file>
 
