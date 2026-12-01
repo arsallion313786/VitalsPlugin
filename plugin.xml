@@ -52,14 +52,28 @@
 
     <!-- ios -->
     <platform name="ios">
+        <preference name="UseSwiftLanguageVersion" value="5" />
+        <preference name="SwiftVersion" value="5.0" />
+
+        <dependency id="cordova-plugin-addswiftversion" version="^2.3.0" />
+
         <config-file target="config.xml" parent="/*">
             <feature name="AnuraPlugin">
                 <param name="ios-package" value="AnuraPlugin" />
             </feature>
+            <preference name="UseSwiftLanguageVersion" value="5" />
+            <preference name="SwiftVersion" value="5.0" />
         </config-file>
 
         <config-file target="*-Info.plist" parent="NSCameraUsageDescription">
             <string>Camera access is required to take facial vital signs measurements.</string>
+        </config-file>
+
+        <config-file target="*-Debug.xcconfig" parent="/*">
+            LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks
+        </config-file>
+        <config-file target="*-Release.xcconfig" parent="/*">
+            LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks
         </config-file>
 
         <!-- Native Plugin Files -->
