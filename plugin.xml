@@ -30,7 +30,7 @@
             <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
             <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
             <uses-permission android:name="android.permission.RECORD_AUDIO" />
-            <uses-sdk android:minSdkVersion="25" tools:overrideLibrary="ai.nuralogix.anurasdk" xmlns:tools="http://schemas.android.com/tools" />
+            <uses-sdk android:minSdkVersion="28" tools:overrideLibrary="ai.nuralogix.anurasdk" xmlns:tools="http://schemas.android.com/tools" />
         </config-file>
 
         <config-file target="AndroidManifest.xml" parent="/manifest/application">
