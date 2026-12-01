@@ -25,6 +25,7 @@
             </feature>
             <preference name="GradlePluginKotlinEnabled" value="true" />
             <preference name="GradlePluginKotlinVersion" value="1.9.23" />
+            <preference name="android-minSdkVersion" value="28" />
         </config-file>
 
         <config-file target="AndroidManifest.xml" parent="/*">
@@ -35,8 +36,7 @@
             <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
             <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
             <uses-permission android:name="android.permission.RECORD_AUDIO" />
-            <preference name="android-minSdkVersion" value="25" />
-            <uses-sdk android:minSdkVersion="25" tools:overrideLibrary="ai.nuralogix.anurasdk, ai.nuralogix.dfx, ai.nuralogix.dfx.extras, com.google.mediapipe.tasks.vision, org.apache.cordova" xmlns:tools="http://schemas.android.com/tools" />
+            <uses-sdk tools:overrideLibrary="org.apache.cordova, ai.nuralogix.anurasdk, ai.nuralogix.dfx, ai.nuralogix.dfx.extras, com.google.mediapipe.tasks.vision" xmlns:tools="http://schemas.android.com/tools" />
         </config-file>
 
         <config-file target="AndroidManifest.xml" parent="/manifest/application">
